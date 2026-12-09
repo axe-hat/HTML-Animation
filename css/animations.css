@@ -1,7 +1,7 @@
 /* Twilight Pendulum. Every size is in em, so one font-size scales the whole scene. */
 :root {
     --speed: 4s;
-    --tilt: 35deg;
+    --tilt: 28deg;
     --bowl: 9em;
     --ball: 1.8em;
 }
@@ -54,17 +54,19 @@ body {
     box-shadow: 0 -0.3em 2em rgb(255 138 107 / 55%), 0 -1em 6em rgb(185 59 143 / 35%);
 }
 
-/* The rocking bowl. It pivots on the middle of its flat top edge. */
+/* The bowl hangs from an anchor 4em above its rim and swings around it. */
 .loader {
     position: absolute;
-    top: 4em;
+    top: 5em;
     left: 50%;
     width: var(--bowl);
     height: var(--bowl);
     margin-left: calc(var(--bowl) / -2);
-    animation: rock var(--speed) ease-in-out infinite;
+    transform-origin: 50% -4em;
+    animation: swing var(--speed) ease-in-out infinite;
 }
 
+/* Glass bowl: the lower half of a circle, translucent so the pearl shows inside. */
 .loader::before {
     content: "";
     position: absolute;
@@ -72,50 +74,69 @@ body {
     width: 100%;
     height: 50%;
     border-radius: 0 0 var(--bowl) var(--bowl);
-    background: linear-gradient(160deg, #a5e4ff, var(--sky) 30%, var(--violet));
+    background: linear-gradient(160deg, rgb(165 228 255 / 55%), rgb(96 165 250 / 45%) 35%, rgb(139 92 246 / 60%));
     box-shadow:
-        inset 0 0.35em 0 rgb(255 255 255 / 40%),
-        inset 0 -1em 2em rgb(11 15 30 / 45%),
+        inset 0 0.3em 0 rgb(255 255 255 / 45%),
+        inset 0 -1em 2em rgb(11 15 30 / 35%),
         0 0 2.5em rgb(96 165 250 / 35%);
 }
 
-/* Pivot pin */
-.loader::after {
+/* Rod from the anchor down to the middle of the rim, with a pin at the anchor. */
+.rod {
+    position: absolute;
+    top: -4em;
+    left: 50%;
+    width: 0.18em;
+    height: calc(4em + var(--bowl) / 2);
+    margin-left: -0.09em;
+    background: linear-gradient(rgb(255 255 255 / 90%), rgb(196 181 253 / 70%));
+}
+
+.rod::before {
     content: "";
     position: absolute;
-    top: 50%;
+    top: -0.4em;
     left: 50%;
     width: 0.8em;
     height: 0.8em;
-    margin: -0.4em 0 0 -0.4em;
+    margin-left: -0.4em;
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 0 0.8em #fff;
 }
 
-@keyframes rock {
+@keyframes swing {
     0%, 100% { transform: rotate(var(--tilt)); }
     50% { transform: rotate(calc(var(--tilt) * -1)); }
 }
 
-/* The pearl rolls toward whichever side is low, a beat behind the tilt. */
+/* The pearl rides an invisible arm from the bowl's centre, so it always touches
+   the inner curve. The arm counter-swings a little late, so the pearl lags
+   behind the bowl like a real marble and never leaves it. */
+.arm {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: rotate(calc(var(--tilt) * -0.6));
+    animation: lag var(--speed) ease-in-out 0.35s infinite backwards;
+}
+
+@keyframes lag {
+    0%, 100% { transform: rotate(calc(var(--tilt) * -0.6)); }
+    50% { transform: rotate(calc(var(--tilt) * 0.6)); }
+}
+
 .ball {
     position: absolute;
-    bottom: 50%;
-    left: 0;
-    z-index: 1;
+    top: calc(var(--bowl) / 2 - var(--ball));
+    left: calc(var(--ball) / -2);
     width: var(--ball);
     height: var(--ball);
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #fff, #e0e7ff 40%, #a5b4fc);
     box-shadow: 0 0 1em rgb(255 255 255 / 80%), 0 0 2.5em rgb(165 180 252 / 60%);
-    transform: translateX(calc(var(--bowl) - var(--ball)));
-    animation: roll var(--speed) ease-in-out 0.25s infinite backwards;
-}
-
-@keyframes roll {
-    0%, 100% { transform: translateX(calc(var(--bowl) - var(--ball))); }
-    50% { transform: translateX(0); }
 }
 
 .caption h1,
@@ -124,6 +145,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .loader { transform: none; }
-    .ball { transform: translateX(calc((var(--bowl) - var(--ball)) / 2)); }
+    .loader,
+    .arm { transform: none; }
 }
