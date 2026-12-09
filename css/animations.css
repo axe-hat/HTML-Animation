@@ -1,182 +1,129 @@
+/* Twilight Pendulum. Every size is in em, so one font-size scales the whole scene. */
 :root {
-    --animation-speed: 4s;
-    --primary-color: red;
-    --secondary-color: blue;
-    --accent-color: white;
-    --bg-color: black;
-    --circle-size: 12.5rem;
-    --ball-size: 2.5rem;
-    --loader-size: 12.5rem;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    --speed: 4s;
+    --tilt: 35deg;
+    --bowl: 9em;
+    --ball: 1.8em;
 }
 
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: var(--bg-color);
+    display: grid;
+    place-items: center;
     overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 75%, rgb(255 179 71 / 22%), transparent 45%),
+        linear-gradient(#070a17, #1a1240 60%, #2a1450);
 }
 
-.container {
+.scene {
     position: relative;
-    transform: translate(-6.25rem);
+    width: 26em;
+    height: 22em;
+    font-size: clamp(9px, 3.2vmin, 22px);
 }
 
-.container::before {
-    content: '';
+/* Setting sun: drifts side to side and dips behind the horizon. */
+.sun {
     position: absolute;
-    top: 12.5rem;
-    width: var(--circle-size);
-    height: var(--circle-size);
-    background: var(--accent-color);
-    border-radius: 50%;
-    animation: animateCircle var(--animation-speed) ease-in-out infinite;
-}
-
-@keyframes animateCircle {
-    0% {
-        transform: translateX(9.375rem);
-    }
-    50% {
-        transform: translateX(-9.375rem);
-    }
-    100% {
-        transform: translateX(9.375rem);
-    }
-}
-
-.container::after {
-    content: '';
-    position: absolute;
+    top: 8.5em;
     left: 50%;
-    transform: translateX(-50%);
-    top: 25rem;
-    width: 50rem;
-    height: 50rem;
-    background: var(--primary-color);
+    width: 7em;
+    height: 7em;
+    margin-left: -3.5em;
     border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff4d6, var(--amber) 45%, var(--coral));
+    box-shadow: 0 0 3em rgb(255 179 71 / 60%), 0 0 8em rgb(255 107 107 / 35%);
+    animation: drift calc(var(--speed) * 2) ease-in-out infinite;
 }
 
-.container .loader {
-    position: relative;
-    color: var(--primary-color);
-    width: var(--loader-size);
-    height: var(--loader-size);
-    animation: anim var(--animation-speed) ease-in-out infinite;
+@keyframes drift {
+    0%, 100% { transform: translate(6em, 0.6em); }
+    50% { transform: translate(-6em, -0.4em); }
 }
 
-@keyframes anim {
-    0% {
-        transform: rotate(50deg);
-    }
-    50% {
-        transform: rotate(-50deg);
-    }
-    100% {
-        transform: rotate(50deg);
-    }
+/* Planet horizon with a warm rim of light. */
+.planet {
+    position: absolute;
+    top: 15em;
+    left: 50%;
+    width: 70em;
+    height: 70em;
+    margin-left: -35em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 0%, #ff8a6b, #b93b8f 6%, #3b1d6e 18%, #120d2b 40%);
+    box-shadow: 0 -0.3em 2em rgb(255 138 107 / 55%), 0 -1em 6em rgb(185 59 143 / 35%);
 }
 
-.container .loader::before {
-    content: '';
+/* The rocking bowl. It pivots on the middle of its flat top edge. */
+.loader {
+    position: absolute;
+    top: 4em;
+    left: 50%;
+    width: var(--bowl);
+    height: var(--bowl);
+    margin-left: calc(var(--bowl) / -2);
+    animation: rock var(--speed) ease-in-out infinite;
+}
+
+.loader::before {
+    content: "";
     position: absolute;
     bottom: 0;
-    width: var(--loader-size);
-    height: calc(var(--loader-size) / 2);
-    background: var(--secondary-color);
-    border-bottom-left-radius: calc(var(--loader-size) / 2);
-    border-bottom-right-radius: calc(var(--loader-size) / 2);
+    width: 100%;
+    height: 50%;
+    border-radius: 0 0 var(--bowl) var(--bowl);
+    background: linear-gradient(160deg, #a5e4ff, var(--sky) 30%, var(--violet));
+    box-shadow:
+        inset 0 0.35em 0 rgb(255 255 255 / 40%),
+        inset 0 -1em 2em rgb(11 15 30 / 45%),
+        0 0 2.5em rgb(96 165 250 / 35%);
 }
 
-.container .loader .ball {
+/* Pivot pin */
+.loader::after {
+    content: "";
     position: absolute;
     top: 50%;
-    left: -0.9375rem;
-    width: var(--ball-size);
-    height: var(--ball-size);
-    background: var(--accent-color);
+    left: 50%;
+    width: 0.8em;
+    height: 0.8em;
+    margin: -0.4em 0 0 -0.4em;
     border-radius: 50%;
-    transform: translateY(-100%);
-    animation: animateBall var(--animation-speed) ease-in-out infinite;
+    background: #fff;
+    box-shadow: 0 0 0.8em #fff;
 }
 
-@keyframes animateBall {
-    0% {
-        transform: translateY(-100%) translateX(-1.875rem);
-    }
-    50% {
-        transform: translateY(-100%) translateX(13.75rem);
-    }
-    100% {
-        transform: translateY(-100%) translateX(-1.875rem);
-    }
+@keyframes rock {
+    0%, 100% { transform: rotate(var(--tilt)); }
+    50% { transform: rotate(calc(var(--tilt) * -1)); }
 }
 
-/* Responsive: scale down on small screens */
-@media (max-width: 768px) {
-    :root {
-        --circle-size: 8rem;
-        --ball-size: 1.75rem;
-        --loader-size: 8rem;
-    }
-
-    .container {
-        transform: translate(-4rem);
-    }
-
-    .container::before {
-        top: 8rem;
-    }
-
-    .container::after {
-        top: 16rem;
-        width: 30rem;
-        height: 30rem;
-    }
+/* The pearl rolls toward whichever side is low, a beat behind the tilt. */
+.ball {
+    position: absolute;
+    bottom: 50%;
+    left: 0;
+    z-index: 1;
+    width: var(--ball);
+    height: var(--ball);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #e0e7ff 40%, #a5b4fc);
+    box-shadow: 0 0 1em rgb(255 255 255 / 80%), 0 0 2.5em rgb(165 180 252 / 60%);
+    transform: translateX(calc(var(--bowl) - var(--ball)));
+    animation: roll var(--speed) ease-in-out 0.25s infinite backwards;
 }
 
-@media (max-width: 480px) {
-    :root {
-        --circle-size: 5rem;
-        --ball-size: 1.25rem;
-        --loader-size: 5rem;
-    }
-
-    .container {
-        transform: translate(-2.5rem);
-    }
-
-    .container::before {
-        top: 5rem;
-    }
-
-    .container::after {
-        top: 10rem;
-        width: 18rem;
-        height: 18rem;
-    }
+@keyframes roll {
+    0%, 100% { transform: translateX(calc(var(--bowl) - var(--ball))); }
+    50% { transform: translateX(0); }
 }
 
-/* Accessibility: respect user motion preferences */
+.caption h1,
+.caption p {
+    text-shadow: 0 1px 8px #000;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .container::before,
-    .container .loader,
-    .container .loader .ball {
-        animation: none;
-    }
-
-    .container .loader {
-        transform: rotate(0deg);
-    }
-
-    .container .loader .ball {
-        transform: translateY(-100%) translateX(6rem);
-    }
+    .loader { transform: none; }
+    .ball { transform: translateX(calc((var(--bowl) - var(--ball)) / 2)); }
 }
