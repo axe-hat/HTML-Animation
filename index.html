@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Motion Lab: a gallery of pure CSS animations, no JavaScript">
+        <title>Motion Lab: Pure CSS Animations</title>
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/gallery.css">
+    </head>
+    <body>
+        <div class="stars" aria-hidden="true"></div>
+        <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <header class="hero">
+            <p class="eyebrow">Pure CSS &middot; zero JavaScript</p>
+            <h1 class="title">Motion Lab</h1>
+            <p class="lede">Small animated scenes built only with keyframes, transforms, gradients and a little 3D.</p>
+        </header>
+
+        <main class="grid">
+            <a class="card" href="project1.html">
+                <div class="preview" aria-hidden="true">
+                    <div class="p-pendulum"><span></span></div>
+                </div>
+                <h2>Twilight Pendulum</h2>
+                <p>A tilting bowl, a rolling pearl and a drifting sun over a glowing planet.</p>
+                <ul class="tags"><li>keyframes</li><li>rotate</li><li>gradients</li></ul>
+            </a>
+
+            <a class="card" href="monogram.html">
+                <div class="preview" aria-hidden="true">
+                    <div class="p-mono"><span></span><span></span><span></span></div>
+                </div>
+                <h2>Monogram Reveal</h2>
+                <p>An original "A" mark that builds itself, shimmers and spells out the lab's name.</p>
+                <ul class="tags"><li>@property</li><li>stagger</li><li>shimmer</li></ul>
+            </a>
+
+            <a class="card" href="orbits.html">
+                <div class="preview" aria-hidden="true">
+                    <div class="p-orbit"><span></span><span></span></div>
+                </div>
+                <h2>Orbital</h2>
+                <p>A tilted 3D solar system: rings at different speeds, planets that always face you.</p>
+                <ul class="tags"><li>preserve-3d</li><li>perspective</li><li>glow</li></ul>
+            </a>
+
+            <a class="card" href="loaders.html">
+                <div class="preview" aria-hidden="true">
+                    <div class="p-dots"><span></span><span></span><span></span></div>
+                </div>
+                <h2>Loader Kit</h2>
+                <p>Six original loading indicators, each a single element or two.</p>
+                <ul class="tags"><li>conic-gradient</li><li>mask</li><li>morph</li></ul>
+            </a>
+        </main>
+
+        <footer class="foot">
+            <p>Every page respects <code>prefers-reduced-motion</code>. Open any file straight in a browser; no build step.</p>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,321 @@
+/* Gallery home: drifting colour blobs, gradient title, cards with live mini previews. */
+@property --grow {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.blobs {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    filter: blur(70px);
+    opacity: 0.55;
+}
+
+.blobs span {
+    position: absolute;
+    width: 32vmax;
+    height: 32vmax;
+    border-radius: 50%;
+    animation: drift 22s ease-in-out infinite alternate;
+}
+
+.blobs > :nth-child(1) { top: -10%; left: -8%; background: var(--violet); }
+.blobs > :nth-child(2) { right: -10%; bottom: -15%; background: var(--teal); animation-delay: -7s; }
+.blobs > :nth-child(3) { top: 30%; left: 40%; width: 20vmax; height: 20vmax; background: var(--coral); animation-delay: -14s; }
+
+@keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(8vmax, 6vmax) scale(1.2); }
+}
+
+.hero {
+    padding: 6rem 1.5rem 3rem;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 0.75rem 0 1rem;
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, var(--coral), var(--amber), var(--teal), var(--violet), var(--coral));
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: flow 10s linear infinite;
+}
+
+@keyframes flow {
+    to { background-position: 300% 0; }
+}
+
+.lede {
+    max-width: 36rem;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+}
+
+/* Card with a conic border that spins on hover. */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem 1rem 1.25rem;
+    border-radius: var(--radius);
+    background: rgb(20 26 51 / 75%);
+    color: inherit;
+    text-decoration: none;
+    isolation: isolate;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle), var(--coral), var(--amber), var(--teal), var(--violet), var(--coral));
+    opacity: 0.25;
+    transition: opacity 0.35s;
+    animation: spin 6s linear infinite paused;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: calc(var(--radius) - 1px);
+    background: var(--ink-2);
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: translateY(-6px);
+}
+
+.card:hover::before,
+.card:focus-visible::before {
+    opacity: 1;
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    to { --angle: 360deg; }
+}
+
+.card h2 {
+    font-size: 1.2rem;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.4rem;
+    list-style: none;
+}
+
+.tags li {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 6%);
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.preview {
+    display: grid;
+    place-items: center;
+    height: 10rem;
+    margin-bottom: 0.4rem;
+    border-radius: calc(var(--radius) - 0.4rem);
+    background: radial-gradient(circle at 50% 120%, rgb(139 92 246 / 35%), transparent 70%), #0d1226;
+    overflow: hidden;
+}
+
+/* Mini previews */
+.p-pendulum {
+    position: relative;
+    width: 6rem;
+    height: 3rem;
+    margin-top: 2rem;
+    border-radius: 0 0 3rem 3rem;
+    background: linear-gradient(135deg, var(--sky), var(--violet));
+    transform-origin: 50% 0;
+    animation: tilt 3s ease-in-out infinite;
+}
+
+.p-pendulum span {
+    position: absolute;
+    top: -1.2rem;
+    left: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #c7d2fe);
+    box-shadow: 0 0 12px #fff;
+    animation: roll 3s ease-in-out infinite;
+}
+
+@keyframes tilt {
+    0%, 100% { transform: rotate(18deg); }
+    50% { transform: rotate(-18deg); }
+}
+
+@keyframes roll {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4.8rem); }
+}
+
+.p-mono {
+    position: relative;
+    width: 6rem;
+    height: 5.5rem;
+}
+
+.p-mono span {
+    position: absolute;
+    bottom: 0;
+    width: 1rem;
+    height: 100%;
+    border-radius: 0.3rem;
+    background: linear-gradient(var(--amber), var(--coral));
+    transform-origin: 50% 100%;
+    transform: rotate(var(--lean)) scaleY(var(--grow));
+    animation: build 3s ease-out infinite;
+}
+
+.p-mono > :nth-child(1) { left: 0.6rem; --lean: 20deg; }
+.p-mono > :nth-child(2) { right: 0.6rem; --lean: -20deg; animation-delay: 0.2s; }
+
+.p-mono > :nth-child(3) {
+    bottom: 1.5rem;
+    left: 1.6rem;
+    width: 2.8rem;
+    height: 0.7rem;
+    background: var(--teal);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--grow));
+    animation-delay: 0.4s;
+}
+
+@keyframes build {
+    0% { --grow: 0; }
+    30%, 85% { --grow: 1; }
+    100% { --grow: 0; }
+}
+
+.p-orbit {
+    position: relative;
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--amber) 0 0.9rem, rgb(255 179 71 / 30%) 1.2rem, transparent 1.6rem);
+}
+
+.p-orbit span {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 15%);
+    border-radius: 50%;
+    animation: turn 4s linear infinite;
+}
+
+.p-orbit > :nth-child(2) {
+    inset: 1.2rem;
+    animation-duration: 2.4s;
+    animation-direction: reverse;
+}
+
+.p-orbit span::after {
+    content: "";
+    position: absolute;
+    top: -0.35rem;
+    left: 50%;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-left: -0.35rem;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 10px var(--teal);
+}
+
+.p-orbit > :nth-child(2)::after {
+    background: var(--coral);
+    box-shadow: 0 0 10px var(--coral);
+}
+
+@keyframes turn {
+    to { transform: rotate(360deg); }
+}
+
+.p-dots {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.p-dots span {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--violet);
+    animation: hop 1.2s ease-in-out infinite;
+}
+
+.p-dots > :nth-child(2) { background: var(--teal); animation-delay: 0.15s; }
+.p-dots > :nth-child(3) { background: var(--coral); animation-delay: 0.3s; }
+
+@keyframes hop {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-1.2rem); }
+}
+
+.foot {
+    padding: 1rem 1.5rem 3rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.foot code {
+    color: var(--teal);
+}
