@@ -1,65 +1,51 @@
-# CSS Animation Showcase
+# Motion Lab: Pure CSS Animations
 
-A collection of pure CSS animations demonstrating keyframe techniques, transforms, and visual effects -- no JavaScript required.
+A small gallery of animated scenes built only with CSS: keyframes, transforms, gradients, registered custom properties and a little 3D. No JavaScript, no frameworks, no build step.
 
-## Animations Included
+Open `index.html` in any modern browser to start at the gallery.
 
-### Netflix Logo Animation (`netflix.html`)
-A recreation of the Netflix logo intro animation. Three vertical bars grow sequentially with staggered delays, creating the iconic "N" shape using CSS transforms (skewX) and keyframe animations.
+## Pieces
 
-### Geometric Pendulum Animation (`project1.html`)
-An abstract kinetic animation featuring:
-- A swinging pendulum bar that rotates back and forth
-- A bouncing ball that slides along the pendulum arm
-- A large circle element that drifts horizontally
-- A background sphere for visual depth
+| Page | What it shows | Techniques |
+|---|---|---|
+| `index.html` | Gallery with drifting colour blobs, a flowing gradient title and live mini previews | `@property` conic border, `background-clip: text`, CSS grid |
+| `project1.html` | **Twilight Pendulum**: a bowl rocks on a pivot, a pearl rolls to the low side, a sun sets behind a glowing planet | shared-clock keyframes, `em`-scaled scene, layered gradients |
+| `monogram.html` | **Monogram Reveal**: an original "A" mark builds itself, shimmers, then the name types in | animating a registered `--grow` property, `calc()` stagger |
+| `orbits.html` | **Orbital**: a tilted 3D solar system; planets counter-rotate so they always face you | `preserve-3d`, `perspective`, phase offsets |
+| `loaders.html` | **Loader Kit**: six original loading indicators | `conic-gradient` + `mask`, `rotate3d`, `border-radius` morph |
+| `netflix.html` | Early three-bar logo study, kept as it was | `skewX`, staggered delays |
 
-## How to View
-
-Open any `.html` file directly in your browser -- no build tools or server needed.
-
-```
-# Clone and open
-git clone https://github.com/axe-hat/HTML-Animation.git
-cd HTML-Animation
-open netflix.html       # macOS
-xdg-open netflix.html   # Linux
-```
-
-## Browser Compatibility
-
-These animations use standard CSS3 features supported by all modern browsers:
-
-- Chrome 43+
-- Firefox 16+
-- Safari 9+
-- Edge 12+
-
-CSS custom properties (used in animations.css) require:
-- Chrome 49+
-- Firefox 31+
-- Safari 9.1+
-- Edge 15+
-
-## Tech Stack
-
-- **HTML5** -- semantic markup with accessibility attributes
-- **CSS3** -- keyframe animations, transforms, custom properties, flexbox
-- No JavaScript, frameworks, or build tools
-
-## Project Structure
+## Project structure
 
 ```
 HTML-Animation/
-├── netflix.html          # Netflix logo animation page
-├── project1.html         # Geometric pendulum animation page
+├── index.html, project1.html, monogram.html, orbits.html, loaders.html, netflix.html
 ├── css/
-│   ├── netflix.css       # Netflix animation styles
-│   └── animations.css    # Geometric animation styles with CSS custom properties
-├── .gitignore
-└── README.md
+│   ├── base.css        # shared palette, starfield, back link, caption, reduced motion
+│   ├── gallery.css     # gallery page
+│   ├── animations.css  # Twilight Pendulum
+│   ├── monogram.css
+│   ├── orbits.css
+│   ├── loaders.css
+│   └── netflix.css
+└── .github/workflows/validate.yml   # HTML + CSS validation on every push
+```
+
+## Checks
+
+CI runs [html-validate](https://html-validate.org/) and [Stylelint](https://stylelint.io/) (recommended rules) on every push and pull request. To run them locally:
+
+```
+npx html-validate *.html
+npx stylelint "css/*.css"
 ```
 
 ## Accessibility
 
-Both animations respect the `prefers-reduced-motion` user preference. When reduced motion is enabled, animations are paused and elements are displayed in their final/neutral positions.
+- Every page honours `prefers-reduced-motion`: motion stops and each scene rests in a clear still pose.
+- Scenes carry `role="img"` with a text description; loaders use `role="status"`.
+- Visible focus rings on every link.
+
+## Browser support
+
+Current Chrome, Edge, Firefox and Safari. Animating registered custom properties (`@property`) needs Chrome/Edge 85+, Safari 16.4+ or Firefox 128+; older browsers show the finished shapes without the build-up.

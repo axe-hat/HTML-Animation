@@ -1,0 +1,21 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install validators
+        run: npm install --no-save html-validate@11 stylelint@18 stylelint-config-recommended@19
+      - name: HTML
+        run: npx html-validate *.html
+      - name: CSS
+        run: npx stylelint "css/*.css"
