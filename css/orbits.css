@@ -1,0 +1,97 @@
+/* Orbital: rings lie in a plane tipped back by --tip; planets undo the tip to face the camera. */
+:root {
+    --tip: 68deg;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.space {
+    font-size: clamp(8px, 2.4vmin, 18px);
+    perspective: 80em;
+}
+
+.system {
+    position: relative;
+    width: 34em;
+    height: 34em;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tip));
+}
+
+.sun,
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.sun {
+    width: 6em;
+    height: 6em;
+    margin: -3em 0 0 -3em;
+    background: radial-gradient(circle at 40% 35%, #fff8e1, var(--amber) 40%, var(--coral));
+    box-shadow: 0 0 3em var(--amber), 0 0 8em rgb(255 107 107 / 60%);
+    transform: rotateX(calc(var(--tip) * -1));
+    animation: pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    to { box-shadow: 0 0 4em var(--amber), 0 0 11em rgb(255 107 107 / 75%); }
+}
+
+.orbit {
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    border: 1px solid rgb(255 255 255 / 14%);
+    animation: spin var(--period) linear var(--phase) infinite;
+}
+
+.planet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--p);
+    height: var(--p);
+    margin: calc(var(--p) / -2) 0 0 calc(var(--p) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--c) 45%, rgb(0 0 0 / 70%));
+    box-shadow: 0 0 1.2em var(--c);
+    animation: face var(--period) linear var(--phase) infinite;
+}
+
+.o1 { --phase: -1s; --size: 11em; --period: 5s; --p: 1.2em; --c: var(--sky); }
+.o2 { --phase: -5s; --size: 17em; --period: 9s; --p: 1.8em; --c: var(--teal); }
+.o3 { --phase: -4s; --size: 24em; --period: 15s; --p: 2.4em; --c: var(--violet); }
+.o4 { --phase: -17s; --size: 32em; --period: 24s; --p: 1.5em; --c: var(--coral); }
+
+/* Saturn-style ring, kept in the orbital plane. */
+.ringed::after {
+    content: "";
+    position: absolute;
+    inset: -0.7em -1.4em;
+    border: 0.25em solid rgb(196 181 253 / 70%);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+}
+
+@keyframes spin {
+    to { transform: rotateZ(360deg); }
+}
+
+@keyframes face {
+    from { transform: rotateZ(0deg) rotateX(calc(var(--tip) * -1)); }
+    to { transform: rotateZ(-360deg) rotateX(calc(var(--tip) * -1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit,
+    .sun { animation: none; }
+    .planet { animation: none; transform: rotateX(calc(var(--tip) * -1)); }
+}

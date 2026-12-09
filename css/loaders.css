@@ -1,0 +1,191 @@
+/* Loader Kit: six small indicators on glass tiles. */
+.head {
+    padding: 5.5rem 1.5rem 2rem;
+    text-align: center;
+}
+
+.head h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.head p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+}
+
+.kit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+}
+
+.tile {
+    display: grid;
+    place-items: center;
+    gap: 1.5rem;
+    height: 15rem;
+    padding: 2.5rem 1rem 1.25rem;
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: var(--radius);
+    background: rgb(20 26 51 / 65%);
+    backdrop-filter: blur(6px);
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.tile:hover {
+    border-color: rgb(45 212 191 / 50%);
+    transform: translateY(-4px);
+}
+
+.tile figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    font-weight: 600;
+}
+
+.tile small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+/* 1. Hop */
+.l-dots {
+    display: flex;
+    gap: 0.7rem;
+}
+
+.l-dots span {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--violet);
+    animation: hop 1.2s ease-in-out infinite;
+}
+
+.l-dots > :nth-child(2) { background: var(--teal); animation-delay: 0.15s; }
+.l-dots > :nth-child(3) { background: var(--coral); animation-delay: 0.3s; }
+
+@keyframes hop {
+    0%, 60%, 100% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-1.4rem) scale(1.1); }
+}
+
+/* 2. Comet */
+.l-ring {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: conic-gradient(transparent 10%, var(--teal) 80%, #fff);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 0.45rem), #000 calc(100% - 0.4rem));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 0.45rem), #000 calc(100% - 0.4rem));
+    animation: turn 1s linear infinite;
+}
+
+@keyframes turn {
+    to { transform: rotate(360deg); }
+}
+
+/* 3. Flip Grid */
+.l-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1.6rem);
+    gap: 0.35rem;
+    perspective: 20rem;
+}
+
+.l-grid span {
+    height: 1.6rem;
+    border-radius: 0.3rem;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    animation: flip 1.6s ease-in-out infinite;
+}
+
+.l-grid > :nth-child(2) { animation-delay: 0.2s; }
+.l-grid > :nth-child(3) { animation-delay: 0.6s; }
+.l-grid > :nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes flip {
+    0%, 100% { transform: rotate3d(1, 1, 0, 0deg); }
+    50% { transform: rotate3d(1, 1, 0, 180deg); opacity: 0.5; }
+}
+
+/* 4. Equaliser */
+.l-eq {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 3.5rem;
+}
+
+.l-eq span {
+    width: 0.5rem;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(var(--sky), var(--violet));
+    animation: level 1s ease-in-out infinite;
+}
+
+.l-eq > :nth-child(1) { animation-delay: -0.9s; }
+.l-eq > :nth-child(2) { animation-delay: -0.7s; }
+.l-eq > :nth-child(3) { animation-delay: -0.5s; }
+.l-eq > :nth-child(4) { animation-delay: -0.3s; }
+.l-eq > :nth-child(5) { animation-delay: -0.1s; }
+
+@keyframes level {
+    0%, 100% { transform: scaleY(0.25); }
+    50% { transform: scaleY(1); }
+}
+
+/* 5. Ripple */
+.l-ripple {
+    position: relative;
+    width: 4.5rem;
+    height: 4.5rem;
+}
+
+.l-ripple span {
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--teal);
+    border-radius: 50%;
+    opacity: 0;
+    animation: ripple 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.l-ripple > :nth-child(2) {
+    border-color: var(--violet);
+    animation-delay: -1s;
+}
+
+@keyframes ripple {
+    0% { transform: scale(0.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+/* 6. Morph */
+.l-blob {
+    width: 4.2rem;
+    height: 4.2rem;
+    background: linear-gradient(135deg, var(--coral), var(--violet));
+    box-shadow: 0 0 2rem rgb(139 92 246 / 45%);
+    animation: morph 4s ease-in-out infinite;
+}
+
+@keyframes morph {
+    0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: rotate(0deg); filter: hue-rotate(0deg); }
+    33% { border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%; }
+    66% { border-radius: 30% 70% 70% 30% / 53% 30% 70% 47%; }
+    50% { transform: rotate(180deg); filter: hue-rotate(60deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .l-ripple span { opacity: 0.6; }
+}
